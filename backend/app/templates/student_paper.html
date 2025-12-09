@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ meta.title }}</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        /* --- FONT LOADING --- */
+        @font-face {
+            font-family: 'Noto';
+            src: url(data:font/ttf;base64,{{ font_b64 }});
+        }
+        
+        body { 
+            font-family: "Times New Roman", serif; 
+            font-size: 11.5pt; 
+            margin: 0; padding: 0; 
+            color: #000;
+            line-height: 1.3;
+        }
+
+        /* --- COMPACT HEADER --- */
+        .paper-header {
+            text-align: center;
+            border-bottom: 3px double #000;
+            padding-bottom: 4px;  
+            margin-bottom: 10px;  
+        }
+
+        /* --- LAYOUT UTILS --- */
+        .rtl-layout { 
+            direction: rtl; 
+            text-align: right; 
+            font-family: 'Noto', 'Jameel Noori Nastaleeq', sans-serif;
+        }
+        
+        /* Urdu font specific adjustments */
+        .rtl-layout .q-text-content, 
+        .rtl-layout .opt-text-cell,
+        .rtl-layout .opt-text {
+            line-height: 1.6; 
+            font-size: 12.5pt;
+        }
+
+        /* --- COMPACT QUESTION STYLES --- */
+        .q-container {
+            margin-bottom: 6px;     
+            padding-bottom: 4px;
+            border-bottom: 1px dashed #ddd; 
+            page-break-inside: avoid;
+        }
+
+        .q-header {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            width: 100%;
+            margin-bottom: 4px;
+        }
+
+        .q-num {
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-width: 30px;
+            font-size: 11pt;
+        }
+
+        .q-marks {
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+            white-space: nowrap;
+            flex-shrink: 0;
+            font-size: 10pt;
+        }
+
+        .q-text-content {
+            flex-grow: 1;
+            margin-bottom: 2px; 
+        }
+
+        /* --- MCQ 2-COLUMN GRID (Updated) --- */
+        .mcq-grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px 15px;
+            width: 100%;
+        }
+
+        .opt-item {
+            display: flex;
+            align-items: baseline;
+        }
+
+        .opt-label {
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+            min-width: 25px; 
+        }
+
+        .mcq-grid-2col[dir="ltr"] .opt-label { margin-right: 5px; }
+        .mcq-grid-2col[dir="rtl"] .opt-label { margin-left: 5px; }
+        .mcq-grid-2col[dir="rtl"] .opt-item { flex-direction: row; }
+
+        /* --- INSTRUCTIONS BOX --- */
+        .instr-box {
+            border: 2px solid #000; 
+            padding: 4px;           
+            margin-bottom: 12px;    
+            font-size: 9pt;         
+        }
+
+        .section-heading {
+            text-align: center;
+            font-size: 12pt;
+            font-weight: bold;
+            text-decoration: underline;
+            text-transform: uppercase;
+            margin: 15px 0 10px 0; 
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    {% import '_macros.html' as macros %}
+
+    <div class="paper-header">
+        <div style="font-family: Arial; font-size: 16pt; font-weight: 900; text-transform: uppercase;">
+            {{ meta.institute_name }}
+        </div>
+        <div style="font-family: Arial; font-size: 11pt; font-weight: bold; margin-top: 2px;">
+            {{ meta.subject }} - {{ meta.title }}
+        </div>
+        
+        <table width="100%" style="margin-top: 8px; font-family: Arial; font-weight: bold; font-size: 9pt;">
+            <tr>
+                <td align="left">Time: {{ (meta.time_allowed_minutes / 60) | round(1, 'common') }} Hrs</td>
+                <td align="center">Class: {{ meta.scope }}</td>
+                <td align="right">Total Marks: {{ meta.total_marks }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="instr-box">
+        <strong>INSTRUCTIONS:</strong>
+        <ul style="margin: 2px 0 0 15px; padding: 0;">
+            <li>Attempt all questions carefully. Tick or circle the correct option.</li>
+            <li>Calculators are allowed. Mobile phones are strictly prohibited.</li>
+        </ul>
+    </div>
+
+    {% if mcqs %}
+        <div class="section-heading">SECTION - A (Objective)</div>
+        {% for q in mcqs %}
+            {{ macros.render_question(q, loop.index, False, is_rtl) }}
+        {% endfor %}
+    {% endif %}
+
+    {% if shorts %}
+        <div class="section-heading" style="page-break-before: always;">SECTION - B (Short Questions)</div>
+        {% for q in shorts %}
+            {{ macros.render_question(q, loop.index, False, is_rtl) }}
+        {% endfor %}
+    {% endif %}
+
+    {% if longs %}
+        <div class="section-heading">SECTION - C (Long Questions)</div>
+        {% for q in longs %}
+            {{ macros.render_question(q, loop.index, False, is_rtl) }}
+        {% endfor %}
+    {% endif %}
+
+</body>
+</html>

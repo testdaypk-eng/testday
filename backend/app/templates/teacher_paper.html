@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>KEY - {{ meta.title }}</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @page { size: A4; margin: 1.5cm; }
+        @font-face { font-family: 'Noto'; src: url(data:font/ttf;base64,{{ font_b64 }}); }
+        body { font-family: 'Noto', 'Arial', sans-serif; font-size: 11pt; margin: 0; }
+        .paper-header { text-align: center; border-bottom: 2px solid #000; margin-bottom: 20px; }
+        .header-title { font-size: 18pt; font-weight: bold; text-transform: uppercase; }
+        .section-heading { text-align: center; font-size: 14pt; font-weight: bold; text-decoration: underline; margin: 20px 0; }
+        .q-container { display: flex; gap: 10px; margin-bottom: 10px; }
+        .q-num { font-weight: bold; }
+        .q-text { flex-grow: 1; }
+        .ans-box { background: #f0f0f0; padding: 5px; margin-top: 5px; font-size: 10pt; }
+    </style>
+</head>
+<body dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}">
+
+    <div class="paper-header">
+        <div class="header-title">{{ meta.institute_name }}</div>
+        <div>TEACHER KEY / MARKING SCHEME - {{ meta.subject }}</div>
+    </div>
+
+    {% if mcqs %}
+    <div class="section-heading">SECTION - A Key</div>
+    {% for q in mcqs %}
+        <div class="q-container">
+            <div class="q-num">Q.{{ q.id }}</div>
+            <div class="q-text">
+                {{ q.text | safe }}
+                <div class="ans-box"><strong>Ans:</strong> {{ q.answer }}</div>
+            </div>
+        </div>
+    {% endfor %}
+    {% endif %}
+    
+    {% if shorts %}
+    <div class="section-heading">SECTION - B Key</div>
+    {% for q in shorts %}
+        <div class="q-container">
+            <div class="q-num">Q.{{ q.id }}</div>
+            <div class="q-text">
+                {{ q.text | safe }}
+                <div class="ans-box"><strong>Model:</strong> {{ q.answer | safe }}</div>
+            </div>
+        </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if longs %}
+    <div class="section-heading">SECTION - C Key</div>
+    {% for q in longs %}
+        <div class="q-container">
+            <div class="q-num">Q.{{ q.id }}</div>
+            <div class="q-text">
+                {{ q.text | safe }}
+                <div class="ans-box"><strong>Model:</strong> {{ q.answer | safe }}</div>
+            </div>
+        </div>
+    {% endfor %}
+    {% endif %}
+
+</body>
+</html>

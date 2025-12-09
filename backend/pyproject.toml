@@ -1,0 +1,55 @@
+[tool.poetry]
+name = "examgen-pro-backend"
+version = "0.1.0"
+description = "Backend for ExamGen Pro"
+authors = ["Qalb e Momin"]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.111.1"
+uvicorn = {extras = ["standard"], version = "^0.30.1"}
+sqlmodel = "^0.0.19"
+pydantic = "^2.8.2"
+pydantic-settings = "^2.3.4"
+python-dotenv = "^1.0.1"
+
+# Database
+psycopg2-binary = "^2.9.9"
+alembic = "^1.13.2"
+
+# Authentication
+passlib = {extras = ["bcrypt"], version = "^1.7.4"}
+bcrypt = "^4.0.1"
+python-jose = {extras = ["cryptography"], version = "^3.3.0"}
+
+# Browser Automation
+playwright = "^1.44.0"
+jinja2 = "^3.1.4"
+
+# Data Tools
+pandas = "^2.2.2"
+openpyxl = "^3.1.5"
+pdfplumber = "^0.11.1"
+
+# --- FIX: Restoring Text Reshaping Tools ---
+arabic-reshaper = "^3.0.0"
+python-bidi = "^0.4.2"
+# -----------------------------------------
+
+# AI
+httpx = "^0.27.0"
+tenacity = "^8.2.3"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.2.2"
+pytest-mock = "^3.14.0"
+httpx = "^0.27.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+pythonpath = [
+  "."
+]

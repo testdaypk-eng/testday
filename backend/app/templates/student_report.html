@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Report</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1.0cm;
+        }
+
+        /* --- EMBEDDED FONT (This fixes the boxes) --- */
+        @font-face {
+            font-family: 'Noto';
+            src: url(data:font/ttf;base64,{{ font_b64 }});
+        }
+
+        body {
+            font-family: 'Noto', Helvetica, Arial, sans-serif;
+            color: #2D3748;
+            line-height: 1.6;
+            font-size: 11pt;
+        }
+
+        /* Styles */
+        .header-table { width: 100%; border-bottom: 2px solid #0062CC; padding-bottom: 15px; margin-bottom: 30px; }
+        .brand-name { font-size: 22pt; font-weight: bold; color: #0062CC; text-transform: uppercase; }
+        .report-name { font-size: 14pt; color: #718096; }
+        .meta-info { text-align: right; font-size: 10pt; color: #4A5568; }
+
+        .score-box { background-color: #F7FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 20px; text-align: center; margin-bottom: 30px; }
+        .score-val { font-size: 32pt; font-weight: bold; color: #2D3748; }
+        .pass { color: #38A169; } .fail { color: #E53E3E; }
+
+        .q-container { 
+            margin-bottom: 25px; 
+            padding-bottom: 15px; 
+            border-bottom: 1px solid #EDF2F7; 
+            page-break-inside: avoid; 
+        }
+
+        /* --- RTL/LTR LAYOUT --- */
+        .ltr-layout { direction: ltr; text-align: left; }
+        .rtl-layout { direction: rtl; text-align: right; }
+
+        /* In RTL, we want Q1 on the Right. 
+           Flexbox is perfect for this. */
+        .q-header {
+            display: flex;
+            align-items: baseline;
+            font-weight: bold;
+            font-size: 12pt;
+            margin-bottom: 10px;
+        }
+        
+        /* In RTL mode, Flexbox automatically flips Start/End.
+           Q1 (first child) goes to Right. Text (second child) goes Left. */
+        
+        .q-num { 
+            min-width: 40px; 
+            color: #718096; 
+        }
+
+        .q-text { flex-grow: 1; }
+
+        .badge { font-size: 9pt; color: white; padding: 2px 6px; border-radius: 4px; display: inline-block; margin: 0 10px; }
+        .b-green { background-color: #38A169; }
+        .b-red { background-color: #E53E3E; }
+
+        .opt-tbl { width: 100%; border-collapse: collapse; margin-top: 5px; }
+        .opt-cell { padding: 6px; vertical-align: top; font-size: 11pt; border-bottom: 1px solid #f7f7f7; }
+        .bg-correct { background-color: #F0FFF4; color: #22543D; font-weight: bold; }
+        .bg-wrong { background-color: #FFF5F5; color: #822727; text-decoration: line-through; }
+        .bg-normal { color: #4A5568; }
+    </style>
+</head>
+<body>
+
+    <table class="header-table">
+        <tr>
+            <td>
+                <div class="brand-name">TestDay</div>
+                <div class="report-name">Student Performance Report</div>
+            </td>
+            <td>
+                <div class="meta-info">
+                    <strong>Subject:</strong> {{ meta.title }}<br>
+                    <strong>Date:</strong> {{ meta.date }}
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="score-box">
+        <div style="color: #718096; font-size: 10pt; text-transform: uppercase; letter-spacing: 2px;">Final Score</div>
+        <div class="score-val {% if meta.percentage >= 50 %}pass{% else %}fail{% endif %}">
+            {{ meta.percentage }}%
+        </div>
+        <div>{{ meta.score }} / {{ meta.total_marks }} Correct</div>
+    </div>
+
+    <h3 style="border-bottom: 2px solid #E2E8F0; padding-bottom: 10px; color: #2D3748;">Detailed Analysis</h3>
+
+    {% for q in questions %}
+    <div class="q-container">
+        
+        <div class="q-header {% if is_rtl %}rtl-layout{% else %}ltr-layout{% endif %}">
+            <div class="q-num">Q{{ loop.index }}.</div>
+            
+            <div class="q-text">
+                {{ q.text | safe }}
+                <span class="badge {% if q.is_correct %}b-green{% else %}b-red{% endif %}">
+                    {% if q.is_correct %}Correct{% else %}Incorrect{% endif %}
+                </span>
+            </div>
+        </div>
+
+        <table class="opt-tbl" dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}">
+            {% for opt in q.options %}
+                {% set bg_class = "bg-normal" %}
+                {% set suffix = "" %}
+                {% if opt.id == q.correct_option_id %}
+                    {% set bg_class = "bg-correct" %}
+                    {% set suffix = "(Correct)" %}
+                {% elif opt.id == q.student_answer_id and not q.is_correct %}
+                    {% set bg_class = "bg-wrong" %}
+                    {% set suffix = "(Your Answer)" %}
+                {% elif opt.id == q.student_answer_id and q.is_correct %}
+                    {% set suffix = "(Your Answer)" %}
+                {% endif %}
+
+                <tr>
+                    {% if is_rtl %}
+                        <td class="opt-cell {{ bg_class }}" style="text-align: right;">
+                            {{ opt.text }} <strong>{{ suffix }}</strong>
+                        </td>
+                        <td width="30" class="opt-cell {{ bg_class }}" style="text-align: center; font-weight:bold;">
+                            ({{ ['A','B','C','D'][loop.index0] }})
+                        </td>
+                    {% else %}
+                        <td width="30" class="opt-cell {{ bg_class }}" style="text-align: center; font-weight:bold;">
+                            ({{ ['A','B','C','D'][loop.index0] }})
+                        </td>
+                        <td class="opt-cell {{ bg_class }}">
+                            {{ opt.text }} <strong>{{ suffix }}</strong>
+                        </td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </table>
+
+        {% if not q.is_correct and q.explanation %}
+        <div class="{% if is_rtl %}rtl-layout{% else %}ltr-layout{% endif %}" style="margin-top:10px; padding:10px; background:#EBF8FF; color:#2C5282; border-radius:4px;">
+            <strong>Explanation:</strong> {{ q.explanation | safe }}
+        </div>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+
+</body>
+</html>

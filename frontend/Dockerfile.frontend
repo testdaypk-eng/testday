@@ -1,0 +1,26 @@
+### File: frontend/Dockerfile.frontend
+# Use a modern Node.js image
+FROM node:20-alpine
+
+# Set the working directory
+WORKDIR /app
+
+# Copy package.json and lockfile
+COPY package.json pnpm-lock.yaml* ./
+
+# Install pnpm (our package manager)
+RUN npm install -g pnpm
+
+# Install dependencies
+# This will use the lockfile if it exists
+RUN pnpm install --frozen-lockfile || (rm -f pnpm-lock.yaml && pnpm install)
+
+# Copy the rest of the frontend source code
+COPY . .
+
+# Expose the Vite development port
+EXPOSE 5173
+
+# Command to run the development server
+# This will be proxied by our main docker-compose
+CMD ["pnpm", "dev", "--host"]

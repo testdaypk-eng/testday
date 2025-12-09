@@ -1,0 +1,55 @@
+services:
+  # 1. Database Service
+  db:
+    image: postgres:15-alpine
+    container_name: examgen_pro_db
+    # Production mein DB port expose karne ki zaroorat nahi hoti (Security)
+    # ports:
+    #   - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 2. Backend Service
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: examgen_pro_app
+    ports:
+      - "8000:8000" # Internal API Port
+    volumes:
+      - ./data/generated_papers:/app/data/generated_papers # Sirf PDF data persist karein
+      # Backend code volume hata diya taake live edit na ho (Security)
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: always
+    command: /app/run_prod.sh # Production Script chalayen
+
+  # 3. Frontend Service (Production Build)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod # <--- NEW PRODUCTION FILE
+    container_name: examgen_pro_frontend
+    ports:
+      - "5173:80" # Bahar 5173 (ya koi aur port) -> Andar 80 (Nginx)
+    restart: always
+    depends_on:
+      - app
+
+volumes:
+  postgres_data:
+    driver: local

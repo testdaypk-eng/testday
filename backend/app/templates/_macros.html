@@ -1,0 +1,32 @@
+{% macro render_question(question, q_num, show_answer=False, is_rtl=False) %}
+<div class="q-container {% if is_rtl %}rtl-layout{% endif %}">
+    
+    <div class="q-header">
+        <div class="q-num">Q.{{ q_num }}</div>
+        <div class="q-text-content">
+            {{ question.text | safe }}
+        </div>
+        <div class="q-marks">({{ question.marks }})</div>
+    </div>
+
+    {% if question.type == 'mcq' %}
+        <div class="mcq-grid-2col" dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}">
+            {% for option in question.options %}
+                {% set option_letter = ['A', 'B', 'C', 'D'][loop.index0] %}
+                
+                <div class="opt-item">
+                    <span class="opt-label">({{ option_letter }})</span>
+                    <span class="opt-text">{{ option }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if show_answer %}
+        <div class="ans-key">
+            <strong>Ans:</strong> {{ question.answer | safe }}
+        </div>
+    {% endif %}
+
+</div>
+{% endmacro %}

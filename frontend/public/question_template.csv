@@ -1,0 +1,6 @@
+text,question_type,difficulty,marks,option_a,option_b,option_c,option_d,correct_answer,model_answer,explanation,tags
+"What is 2+2?","mcq","easy",1,"3","4","5","6","B",,"The sum of 2 and 2 is 4.","math,basic"
+"Who wrote the poem 'Daffodils'?","mcq","easy",1,"John Keats","William Wordsworth","Lord Byron","P.B. Shelley","B",,"Wordsworth is the author.","poetry,literature"
+"What is the capital of Pakistan?","mcq","easy",1,"Lahore","Karachi","Islamabad","Peshawar","C",,"Islamabad is the capital.","geography"
+"What is the Two-Nation Theory?","short","medium",5,"","","","","","The Two-Nation Theory was the basis for the partition of India...","Marking points: 1) Muslims and Hindus are two separate nations. 2) Basis for Pakistan.","history"
+"Analyze the character of the Quaid-e-Azam.","long","hard",10,"","","","","","Quaid-e-Azam Muhammad Ali Jinnah was a man of...","Marking points: 1) Integrity. 2) Determination. 3) Political acumen.","history,pakistan studies"

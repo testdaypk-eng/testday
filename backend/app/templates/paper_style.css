@@ -1,0 +1,147 @@
+/* --- CONFIGURATION & VARS --- */
+:root {
+    --font-eng: "Times New Roman", Times, serif;
+    --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+    --font-heading: Arial, Helvetica, sans-serif;
+    --fs-base: 12pt;
+    --fs-header: 20pt;
+    --border-heavy: 3px double #000;
+}
+
+/* --- GLOBAL SETTINGS --- */
+@page {
+    size: A4;
+    margin: 1.25cm 1.5cm; /* Top/Bottom 1.25cm, Left/Right 1.5cm */
+}
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; }
+
+body {
+    font-family: var(--font-eng);
+    font-size: var(--fs-base);
+    line-height: 1.4;
+    color: #000;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+}
+
+/* --- HEADERS --- */
+.paper-header {
+    text-align: center;
+    border-bottom: var(--border-heavy);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.header-board {
+    font-family: var(--font-heading);
+    font-size: 18pt;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.header-subject {
+    font-family: var(--font-heading);
+    font-size: 14pt;
+    font-weight: bold;
+    background: #000;
+    color: #fff;
+    display: inline-block;
+    padding: 2px 15px;
+    border-radius: 4px;
+    margin: 5px 0;
+}
+
+.header-meta {
+    width: 100%;
+    margin-top: 15px;
+    font-family: var(--font-heading);
+    font-size: 11pt;
+    font-weight: bold;
+    border-top: 1px solid #000;
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* --- INSTRUCTIONS --- */
+.instructions-box {
+    border: 2px solid #000;
+    padding: 8px 12px;
+    margin-bottom: 25px;
+    font-size: 10pt;
+    font-family: Arial, sans-serif;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+/* --- SECTIONS --- */
+.section-heading {
+    text-align: center;
+    font-size: 13pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-family: var(--font-heading);
+    border-bottom: 1px solid #000;
+    line-height: 0.1em;
+    margin: 30px 0 20px 0;
+}
+.section-heading span {
+    background: #fff;
+    padding: 0 10px;
+}
+
+/* --- QUESTION LAYOUT (Smart Grid) --- */
+.question-item {
+    margin-bottom: 15px;
+    page-break-inside: avoid; /* Important: Sawal page ke beech me nahi katega */
+}
+
+.q-grid {
+    display: grid;
+    /* Col 1: Num (40px) | Col 2: Content (Auto) | Col 3: Marks (45px) */
+    grid-template-columns: 40px 1fr 45px;
+    gap: 10px;
+    align-items: baseline;
+}
+
+.q-num { font-weight: bold; font-size: 12pt; }
+.q-text { text-align: justify; line-height: 1.5; }
+.q-marks { font-weight: bold; text-align: right; font-size: 11pt; }
+
+/* --- URDU / RTL SUPPORT --- */
+.is-rtl {
+    direction: rtl;
+    font-family: var(--font-urdu);
+}
+/* RTL me grid columns visual order automatically flip ho jayenge browser/pdf engine se, 
+   lekin hum text alignment fix karte hain */
+.is-rtl .q-text { text-align: right; }
+.is-rtl .q-marks { text-align: left; }
+
+/* --- MCQ OPTIONS --- */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 Columns Default */
+    gap: 5px 20px;
+    margin-top: 8px;
+    padding-left: 0;
+}
+.opt-item { display: flex; align-items: baseline; }
+.opt-label { font-weight: bold; margin-right: 8px; }
+
+.is-rtl .options-grid { padding-right: 0; }
+.is-rtl .opt-label { margin-right: 0; margin-left: 8px; }
+
+/* --- TEACHER KEY --- */
+.key-box {
+    margin-top: 5px;
+    padding: 4px;
+    background-color: #eee;
+    border: 1px dashed #444;
+    font-size: 9pt;
+    display: inline-block;
+}
